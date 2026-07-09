@@ -144,11 +144,11 @@
   .feat-table tr:last-child td{border-bottom:none}
   .feat-table td.y{text-align:center;color:#12B982;font-weight:700}
   .feat-table td.n{text-align:center;color:#B8B8B8}
-  .feat-table tr.addon-row td{border-top:2px solid var(--line);background:var(--surface-2)}
-  .feat-table tr.addon-row a{color:var(--ink);text-decoration:none;font-weight:600}
-  .feat-table tr.addon-row a:hover{color:var(--blue-eyebrow)}
-  .feat-table td.ao{text-align:center}
-  .addon-tag{display:inline-block;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-eyebrow);border:1px solid var(--blue-eyebrow);border-radius:999px;padding:2px 9px;font-weight:500}
+  .af-strip{margin-top:14px;background:var(--navy);border-radius:10px;padding:16px 20px}
+  .af-strip .as-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:500;display:block;margin-bottom:5px}
+  .af-strip p{font-size:13px;color:var(--on-navy-soft);margin:0;line-height:1.65}
+  .af-strip a{color:var(--blue-bright);font-weight:600;text-decoration:none}
+  .af-strip a:hover{text-decoration:underline}
 
 
   /* step 2 — dark band with platform cards linking into the installation docs */
@@ -158,7 +158,7 @@
   .install-dark .step-body p{color:var(--on-navy-soft)}
   .install-dark .next-step a{color:var(--blue-bright)}
   .install-dark .next-step a.all-steps{color:var(--on-navy-soft)}
-  .plat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+  .plat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:34px}
   .plat-card{background:#fff;border-radius:14px;padding:24px 26px;display:flex;flex-direction:column;gap:12px;text-decoration:none;border:1px solid transparent;transition:transform .12s ease,border-color .12s ease}
   .plat-card:hover{transform:translateY(-2px);border-color:var(--lime)}
   .plat-card.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:34px}
@@ -176,6 +176,9 @@
   .codeblock.mini{font-size:12px;padding:12px 16px;margin-top:2px;border:1px solid rgba(255,255,255,.08)}
   .plat-card .codeblock.mini{border:1px solid var(--line);background:var(--navy)}
   .verify-strip{margin-top:26px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 24px}
+  .af-callout{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:14px;padding:18px 24px}
+  .af-callout .ac-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime-deep);font-weight:500;display:block;margin-bottom:6px}
+  .af-callout p{font-size:13.5px;color:var(--body);margin:0}
   .vs-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:500;display:block;margin-bottom:5px}
   .vs-text{font-size:13.5px;color:var(--on-navy-soft);margin:0}
   .vs-text .mono{color:var(--lime)}
@@ -237,7 +240,7 @@
   <div class="wrap">
     <span class="eyebrow">Varnish Virtual Registry &middot; Artifact Firewall &middot; Get started</span>
     <h1>Start your free trial in minutes</h1>
-    <p class="lead">Get full Virtual Registry Premium and Artifact Firewall free for 30 days. Request your license, install Virtual Registry on your platform, point a client at it, and follow a tutorial to see the acceleration on your own traffic.</p>
+    <p class="lead">Get full Virtual Registry Premium and Artifact Firewall free for 30 days. Request your license, install Virtual Registry on your platform, and point a client at it to see two things on your own traffic: packages accelerating, and a known-bad one blocked at request time.</p>
   </div>
 </section>
 
@@ -293,26 +296,31 @@
     <div class="trial-unlock">
       <div>
         <span class="eyebrow">Your 30-day trial</span>
-        <h3>Full Premium, then limited mode</h3>
-        <p style="font-size:14.5px;margin:8px 0 0">Your trial unlocks full Virtual Registry Premium together with <a href="https://www.varnish-software.com/products/software-supply-chain/varnish-artifact-firewall/">Varnish Artifact Firewall</a>: the same layer that accelerates artifact delivery also enforces package policy at request time. Artifact Firewall runs integrated with Virtual Registry and switches on per registry in your configuration. After 30 days, Virtual Registry keeps running in limited mode with the Free feature set shown here.</p>
+        <h3>One license, two full-featured products</h3>
+        <p style="font-size:14.5px;margin:8px 0 0">Your trial unlocks Virtual Registry Premium and <a href="https://www.varnish-software.com/products/software-supply-chain/varnish-artifact-firewall/">Varnish Artifact Firewall</a> together: the same layer that accelerates artifact delivery also verifies every package at request time. When the 30 days end, the two behave differently. Virtual Registry keeps running in Free mode with the feature set shown here. Artifact Firewall stops enforcing until it's licensed.</p>
       </div>
-      <table class="feat-table">
-        <thead>
-          <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Premium</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Public registry cache</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>End-to-end TLS</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>In-memory cache</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>OpenTelemetry metrics</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>OpenTelemetry tracing</td><td class="n">—</td><td class="y">✓</td></tr>
-          <tr><td>Private registry caching</td><td class="n">—</td><td class="y">✓</td></tr>
-          <tr><td>Persistent caching</td><td class="n">—</td><td class="y">✓</td></tr>
-          <tr><td>Programmability</td><td class="n">—</td><td class="y">✓</td></tr>
-          <tr><td>Support</td><td class="n">—</td><td class="y">✓</td></tr>
-          <tr class="addon-row"><td><a href="https://www.varnish-software.com/products/software-supply-chain/varnish-artifact-firewall/">Varnish Artifact Firewall</a></td><td class="n">—</td><td class="ao"><span class="addon-tag">Add-on</span></td></tr>
-        </tbody>
-      </table>
+      <div>
+        <table class="feat-table">
+          <thead>
+            <tr><th scope="col">Virtual Registry feature</th><th scope="col">Free</th><th scope="col">Premium</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Public registry cache</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>End-to-end TLS</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>In-memory cache</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>OpenTelemetry metrics</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>OpenTelemetry tracing</td><td class="n">—</td><td class="y">✓</td></tr>
+            <tr><td>Private registry caching</td><td class="n">—</td><td class="y">✓</td></tr>
+            <tr><td>Persistent caching</td><td class="n">—</td><td class="y">✓</td></tr>
+            <tr><td>Programmability</td><td class="n">—</td><td class="y">✓</td></tr>
+            <tr><td>Support</td><td class="n">—</td><td class="y">✓</td></tr>
+          </tbody>
+        </table>
+        <div class="af-strip">
+          <span class="as-label">Artifact Firewall</span>
+          <p>Full-featured for 30 days: request-time verification on every registry you enable, nothing extra to install. After the trial, enforcement turns off. Keep it on with a license – <a href="https://www.varnish-software.com/talk-to-an-expert/">talk to an expert</a>.</p>
+        </div>
+      </div>
     </div>
 
     <p class="next-step" style="font-size:14px;margin-top:30px">Trialing Artifact Firewall? It's part of the same license: you'll switch it on in <a href="#configure">step 3</a>.</p>
@@ -328,7 +336,7 @@
   <div class="wrap">
     <div class="step-head"><span class="step-num">02</span><h2>Install Virtual Registry</h2></div>
     <div class="step-body">
-      <p>Pick the platform that fits your environment, run the one-line install, and follow the full guide on the documentation site. No need to wait for your license email: Virtual Registry runs in free mode right away, and step 3 unlocks Premium when your license arrives.</p>
+      <p>Pick the platform that fits your environment, run the one-line install, and follow the full guide on the documentation site. Each guide also shows how to supply your own configuration file for that platform, which is what you'll do in step 3. No need to wait for your license email: Virtual Registry runs in free mode right away, and step 3 unlocks Premium when your license arrives.</p>
     </div>
 
     <div class="plat-grid">
@@ -339,13 +347,6 @@
           <span class="plat-link">Full Docker installation guide ↗</span>
         </div>
         <div class="codeblock mini">docker run -p 80:80 varnish/orca</div>
-      </a>
-
-      <a class="plat-card" href="https://www.varnish-software.com/orca/docs/installation/#installation-docker-compose" target="_blank" rel="noopener">
-        <div class="plat-head"><span class="plat-glyph"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><h3>Docker Compose</h3></div>
-        <p class="plat-desc">Clone the Orca repository and orchestrate with the bundled compose file.</p>
-        <div class="codeblock mini">docker compose up</div>
-        <span class="plat-link">Full Docker Compose guide ↗</span>
       </a>
 
       <a class="plat-card" href="https://www.varnish-software.com/orca/docs/installation/#installation-kubernetes-using-the-helm-chart" target="_blank" rel="noopener">
@@ -388,13 +389,15 @@
   <div class="wrap">
     <div class="step-head"><span class="step-num">03</span><h2>Configure and add your license</h2></div>
     <div class="step-body">
-      <p>Define the registries to accelerate, and point Virtual Registry at the license file from your trial email to unlock Premium.</p>
-      <div class="codeblock" style="margin-top:22px"><span class="c"># config.yaml</span><br>varnish:<br>&nbsp;&nbsp;http:<br>&nbsp;&nbsp;- port: 80<br><span class="g">license:</span><br>&nbsp;&nbsp;<span class="g">file: /app/license.lic</span><br>virtual_registry:<br>&nbsp;&nbsp;registries:<br>&nbsp;&nbsp;- name: dockerhub<br>&nbsp;&nbsp;&nbsp;&nbsp;default: true<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://docker.io<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://mirror.gcr.io<br>&nbsp;&nbsp;- name: quay<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://quay.io<br>&nbsp;&nbsp;- name: ghcr<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://ghcr.io<br>&nbsp;&nbsp;- name: k8s<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.k8s.io<br>&nbsp;&nbsp;- name: npmjs<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.npmjs.org<br>&nbsp;&nbsp;- name: go<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://proxy.golang.org<br>&nbsp;&nbsp;- name: github<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://github.com<br>&nbsp;&nbsp;- name: gitlab<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://gitlab.com</div>
-      <p style="font-size:13px;margin-top:12px;margin-bottom:0">On Docker or Docker Compose, mount the license file into the container. On Kubernetes, load it as a secret and reference it in <span class="mono">values.yaml</span>. On Linux, place it at <span class="mono">/etc/varnish-supervisor/license.lic</span> and add the <span class="mono">license</span> section to <span class="mono">default.yaml</span>. <a href="https://www.varnish-software.com/orca/docs/tutorials/license/" target="_blank" rel="noopener">License setup guide ↗</a></p>
+      <p>Create your own <span class="mono">config.yaml</span> with the registry to accelerate, and point Virtual Registry at the license file from your trial email to unlock Premium. This example defines a single npm registry; the rest of this guide builds on it. On Docker and Kubernetes, supply this file as your own configuration rather than editing the default shipped with the image: the <a href="#install">installation guides in step 2</a> show how for each platform.</p>
+      <div class="codeblock" style="margin-top:22px"><span class="c"># config.yaml</span><br>varnish:<br>&nbsp;&nbsp;http:<br>&nbsp;&nbsp;- port: 80<br><span class="g">license:</span><br>&nbsp;&nbsp;<span class="g">file: /app/license.lic</span><br>virtual_registry:<br>&nbsp;&nbsp;registries:<br>&nbsp;&nbsp;- name: npmjs<br>&nbsp;&nbsp;&nbsp;&nbsp;default: true<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.npmjs.org</div>
+      <p style="font-size:13px;margin-top:12px;margin-bottom:0">Virtual Registry supports Docker, Go, Helm, and more – see the <a href="https://www.varnish-software.com/orca/docs/configuration/" target="_blank" rel="noopener">configuration reference ↗</a>. On Docker, mount the license file into the container. On Kubernetes, load it as a secret and reference it in <span class="mono">values.yaml</span>. On Linux, place it at <span class="mono">/etc/varnish-supervisor/license.lic</span> and add the <span class="mono">license</span> section to <span class="mono">default.yaml</span>. <a href="https://www.varnish-software.com/orca/docs/tutorials/license/" target="_blank" rel="noopener">License setup guide ↗</a></p>
       <h3 style="margin-top:44px">Enable Artifact Firewall</h3>
-      <p style="margin-top:10px">Artifact Firewall runs integrated with Virtual Registry: switch it on per registry with <span class="mono">enable_firewall</span> and define your rulesets in the <span class="mono">firewall</span> section.</p>
-      <div class="codeblock" style="margin-top:18px">virtual_registry:<br>&nbsp;&nbsp;registries:<br>&nbsp;&nbsp;- name: npmjs<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">enable_firewall: true</span><br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.npmjs.org<br><br><span class="g">firewall:</span><br>&nbsp;&nbsp;<span class="g">default_action: allow</span><br>&nbsp;&nbsp;<span class="g">mode: report</span><br>&nbsp;&nbsp;<span class="g">rulesets:</span><br>&nbsp;&nbsp;<span class="g">- git:</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">name: npm-osv-rules</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">url: https://github.com/varnish/osv-rules.git</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">sub_path: rulesets/npm/all.yaml</span></div>
-      <p style="font-size:13px;margin-top:12px;margin-bottom:0">Start in <span class="mono">mode: report</span> to evaluate a ruleset's impact in the audit log without blocking anything, then switch to <span class="mono">normal</span> to enforce. <a href="https://www.varnish-software.com/orca/docs/configuration/#artifact-firewall" target="_blank" rel="noopener">Artifact Firewall configuration reference ↗</a></p>
+      <p style="margin-top:10px">Artifact Firewall runs integrated with Virtual Registry. In the same <span class="mono">config.yaml</span>, switch it on for the npmjs registry you just defined with <span class="mono">enable_firewall</span>, and point the <span class="mono">firewall</span> section at two rulesets: a two-line policy of your own, and the OSV ruleset that blocks known-critical vulnerabilities automatically.</p>
+      <div class="codeblock" style="margin-top:18px">virtual_registry:<br>&nbsp;&nbsp;registries:<br>&nbsp;&nbsp;- name: npmjs<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">enable_firewall: true</span><br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.npmjs.org<br><br><span class="g">firewall:</span><br>&nbsp;&nbsp;<span class="g">default_action: allow</span><br>&nbsp;&nbsp;<span class="g">mode: normal</span><br>&nbsp;&nbsp;<span class="g">rulesets:</span><br>&nbsp;&nbsp;<span class="g">- path: /app/demo-rules.yaml</span><br>&nbsp;&nbsp;<span class="g">- git:</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">name: npm-osv-rules</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">url: https://github.com/varnish/osv-rules.git</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">sub_path: rulesets/npm/all.yaml</span></div>
+      <p style="margin-top:14px">Save this next to your config as <span class="mono">demo-rules.yaml</span>. It's the policy you'll see enforced in step 4.</p>
+      <div class="codeblock" style="margin-top:14px"><span class="c"># demo-rules.yaml</span><br>id: getting-started-demo<br>rules:<br>- id: block-demo-package<br>&nbsp;&nbsp;match:<br>&nbsp;&nbsp;- type: npm<br>&nbsp;&nbsp;&nbsp;&nbsp;name: left-pad<br>&nbsp;&nbsp;action: deny<br>&nbsp;&nbsp;reason: Blocked by your policy</div>
+      <p style="font-size:13px;margin-top:12px;margin-bottom:0">This example enforces from the start: <span class="mono">mode: normal</span> blocks non-compliant packages at request time, so the verification step in step 4 works out of the box. Prefer to evaluate a ruleset first? Start in <span class="mono">mode: report</span> to log its impact in the audit log without blocking anything. <a href="https://www.varnish-software.com/orca/docs/configuration/#artifact-firewall" target="_blank" rel="noopener">Artifact Firewall configuration reference ↗</a></p>
       <p class="next-step"><a href="#point-clients">Next: Point your clients at Virtual Registry ↓</a> <a class="all-steps" href="#steps">↑ All steps</a></p>
     </div>
   </div>
@@ -405,9 +408,13 @@
   <div class="wrap">
     <div class="step-head"><span class="step-num">04</span><h2>Point your clients at Virtual Registry</h2></div>
     <div class="step-body">
-      <p>Pull through Virtual Registry with the tools you already use, no pipeline changes required. These examples assume <span class="mono">*.localhost</span> resolves to <span class="mono">127.0.0.1</span>; the subdomain tells Virtual Registry which registry to proxy. Running Virtual Registry remotely? Replace localhost with its address.</p>
-      <div class="codeblock" style="margin-top:22px"><span class="c"># Docker images</span><br>docker pull docker.localhost/library/ubuntu<br><br><span class="c"># npm packages</span><br>npm install express --registry=http://npmjs.localhost<br><br><span class="c"># Go modules (run inside an existing Go module)</span><br>GOPROXY=http://go.localhost go mod tidy<br><br><span class="c"># Helm charts (OCI)</span><br>helm pull oci://ghcr.localhost/prometheus-community/charts/prometheus --plain-http</div>
-      <p style="font-size:13px;margin-top:12px;margin-bottom:0">Artifact Firewall needs no client changes; policy is enforced at request time on the same endpoints.</p>
+      <p>Point npm at Virtual Registry and pull through it, no pipeline changes required. These examples assume <span class="mono">npmjs.localhost</span> resolves to <span class="mono">127.0.0.1</span>; the subdomain tells Virtual Registry which registry to proxy. Running Virtual Registry remotely? Replace localhost with its address.</p>
+      <div class="codeblock" style="margin-top:22px"><span class="c"># Install a package through Virtual Registry</span><br>npm install express --registry=http://npmjs.localhost<br><br><span class="c"># Already installed? Bypass npm's local cache so the request reaches Virtual Registry</span><br>npm install express --prefer-online --registry=http://npmjs.localhost<br><br><span class="c"># See Artifact Firewall in action: your policy blocks this package at request time</span><br>npm install left-pad --registry=http://npmjs.localhost</div>
+      <div class="af-callout">
+        <span class="ac-label">What just happened</span>
+        <p>That last install was denied before a single byte reached your client: the demo rule from step 3, enforced at request time. Every package gets the same active verification – no quarantine window to wait out, no after-the-fact scan to catch up – and the OSV ruleset applies it automatically to known-critical vulnerabilities.</p>
+      </div>
+      <p style="font-size:13px;margin-top:12px;margin-bottom:0">Artifact Firewall needs no client changes; the same endpoints serve every client. Using Docker, Go, or Helm clients? The <a href="#tutorials">tutorials in step 5</a> cover each one.</p>
       <p class="next-step"><a href="#tutorials">Next: Follow a tutorial ↓</a> <a class="all-steps" href="#steps">↑ All steps</a></p>
     </div>
   </div>
