@@ -182,7 +182,10 @@
   .vs-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:500;display:block;margin-bottom:5px}
   .vs-text{font-size:13.5px;color:var(--on-navy-soft);margin:0}
   .vs-text .mono{color:var(--lime)}
-  .codeblock{background:var(--navy);border-radius:10px;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#cfe0ff;overflow-x:auto}
+  .codeblock{background:var(--navy);border-radius:10px;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#cfe0ff;overflow-x:auto;position:relative}
+  .copy-btn{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#cfe0ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:4px 10px;cursor:pointer;transition:background .12s ease,color .12s ease}
+  .copy-btn:hover{background:rgba(255,255,255,.16)}
+  .copy-btn.copied{color:var(--lime);border-color:var(--lime)}
   .codeblock .c{color:#6b7da6}
   .codeblock .g{color:var(--lime)}
 
@@ -240,7 +243,7 @@
   <div class="wrap">
     <span class="eyebrow">Varnish Virtual Registry &middot; Artifact Firewall &middot; Get started</span>
     <h1>Start your free trial in minutes</h1>
-    <p class="lead">Get full Virtual Registry Premium and Artifact Firewall free for 30 days. Request your license, install Virtual Registry on your platform, and point a client at it to see two things on your own traffic: packages accelerating, and a known-bad one blocked at request time.</p>
+    <p class="lead">Get full Virtual Registry Premium and Artifact Firewall free for 30 days. Request your license, install Virtual Registry on your platform, and point a client at it to see two things on your own traffic: packages accelerating, and a package blocked by your policy at request time.</p>
   </div>
 </section>
 
@@ -393,9 +396,9 @@
       <div class="codeblock" style="margin-top:22px"><span class="c"># config.yaml</span><br>varnish:<br>&nbsp;&nbsp;http:<br>&nbsp;&nbsp;- port: 80<br><span class="g">license:</span><br>&nbsp;&nbsp;<span class="g">file: /app/license.lic</span><br>virtual_registry:<br>&nbsp;&nbsp;registries:<br>&nbsp;&nbsp;- name: npmjs<br>&nbsp;&nbsp;&nbsp;&nbsp;default: true<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.npmjs.org</div>
       <p style="font-size:13px;margin-top:12px;margin-bottom:0">Virtual Registry supports Docker, Go, Helm, and more – see the <a href="https://www.varnish-software.com/orca/docs/configuration/" target="_blank" rel="noopener">configuration reference ↗</a>. On Docker, mount the license file into the container. On Kubernetes, load it as a secret and reference it in <span class="mono">values.yaml</span>. On Linux, place it at <span class="mono">/etc/varnish-supervisor/license.lic</span> and add the <span class="mono">license</span> section to <span class="mono">default.yaml</span>. <a href="https://www.varnish-software.com/orca/docs/tutorials/license/" target="_blank" rel="noopener">License setup guide ↗</a></p>
       <h3 style="margin-top:44px">Enable Artifact Firewall</h3>
-      <p style="margin-top:10px">Artifact Firewall runs integrated with Virtual Registry. In the same <span class="mono">config.yaml</span>, switch it on for the npmjs registry you just defined with <span class="mono">enable_firewall</span>, and point the <span class="mono">firewall</span> section at two rulesets: a two-line policy of your own, and the OSV ruleset that blocks known-critical vulnerabilities automatically.</p>
+      <p style="margin-top:10px">Artifact Firewall runs integrated with Virtual Registry. In the same <span class="mono">config.yaml</span>, switch it on for the npmjs registry you just defined with <span class="mono">enable_firewall</span>, and point the <span class="mono">firewall</span> section at two rulesets: a two-line policy of your own, and the <a href="https://osv.dev" target="_blank" rel="noopener">OSV</a> ruleset that blocks known-critical vulnerabilities automatically.</p>
       <div class="codeblock" style="margin-top:18px">virtual_registry:<br>&nbsp;&nbsp;registries:<br>&nbsp;&nbsp;- name: npmjs<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">enable_firewall: true</span><br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.npmjs.org<br><br><span class="g">firewall:</span><br>&nbsp;&nbsp;<span class="g">default_action: allow</span><br>&nbsp;&nbsp;<span class="g">mode: normal</span><br>&nbsp;&nbsp;<span class="g">rulesets:</span><br>&nbsp;&nbsp;<span class="g">- path: /app/demo-rules.yaml</span><br>&nbsp;&nbsp;<span class="g">- git:</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">name: npm-osv-rules</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">url: https://github.com/varnish/osv-rules.git</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">sub_path: rulesets/npm/all.yaml</span></div>
-      <p style="margin-top:14px">Save this next to your config as <span class="mono">demo-rules.yaml</span>. It's the policy you'll see enforced in step 4.</p>
+      <p style="margin-top:14px">Save this next to your config as <span class="mono">demo-rules.yaml</span>. This is your own policy rule, written in the same format as the OSV ruleset, and your rules can take precedence over OSV's by setting a higher <span class="mono">priority</span>. It's the policy you'll see enforced in step 4.</p>
       <div class="codeblock" style="margin-top:14px"><span class="c"># demo-rules.yaml</span><br>id: getting-started-demo<br>rules:<br>- id: block-demo-package<br>&nbsp;&nbsp;match:<br>&nbsp;&nbsp;- type: npm<br>&nbsp;&nbsp;&nbsp;&nbsp;name: left-pad<br>&nbsp;&nbsp;action: deny<br>&nbsp;&nbsp;reason: Blocked by your policy</div>
       <p style="font-size:13px;margin-top:12px;margin-bottom:0">This example enforces from the start: <span class="mono">mode: normal</span> blocks non-compliant packages at request time, so the verification step in step 4 works out of the box. Prefer to evaluate a ruleset first? Start in <span class="mono">mode: report</span> to log its impact in the audit log without blocking anything. <a href="https://www.varnish-software.com/orca/docs/configuration/#artifact-firewall" target="_blank" rel="noopener">Artifact Firewall configuration reference ↗</a></p>
       <p class="next-step"><a href="#point-clients">Next: Point your clients at Virtual Registry ↓</a> <a class="all-steps" href="#steps">↑ All steps</a></p>
@@ -410,6 +413,8 @@
     <div class="step-body">
       <p>Point npm at Virtual Registry and pull through it, no pipeline changes required. These examples assume <span class="mono">npmjs.localhost</span> resolves to <span class="mono">127.0.0.1</span>; the subdomain tells Virtual Registry which registry to proxy. Running Virtual Registry remotely? Replace localhost with its address.</p>
       <div class="codeblock" style="margin-top:22px"><span class="c"># Install a package through Virtual Registry</span><br>npm install express --registry=http://npmjs.localhost<br><br><span class="c"># Already installed? Bypass npm's local cache so the request reaches Virtual Registry</span><br>npm install express --prefer-online --registry=http://npmjs.localhost<br><br><span class="c"># See Artifact Firewall in action: your policy blocks this package at request time</span><br>npm install left-pad --registry=http://npmjs.localhost</div>
+      <p style="font-size:13px;margin-top:12px;margin-bottom:0">The blocked install fails with a 403 that carries your rule's reason:</p>
+      <div class="codeblock output" style="margin-top:10px"><span class="c">npm error code E403</span><br><span class="c">npm error 403 403 Forbidden - GET http://npmjs.localhost/left-pad</span><br><span class="c">npm error 403 <span class="g">Blocked by your policy</span></span></div>
       <div class="af-callout">
         <span class="ac-label">What just happened</span>
         <p>That last install was denied before a single byte reached your client: the demo rule from step 3, enforced at request time. Every package gets the same active verification – no quarantine window to wait out, no after-the-fact scan to catch up – and the OSV ruleset applies it automatically to known-critical vulnerabilities.</p>
@@ -467,5 +472,30 @@
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.codeblock:not(.mini):not(.output)').forEach(function(block){
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.type = 'button';
+  btn.textContent = 'Copy';
+  btn.setAttribute('aria-label', 'Copy code to clipboard');
+  btn.addEventListener('click', function(){
+    var clone = block.cloneNode(true);
+    var cloneBtn = clone.querySelector('.copy-btn');
+    if (cloneBtn) cloneBtn.remove();
+    clone.style.position = 'absolute';
+    clone.style.left = '-9999px';
+    document.body.appendChild(clone);
+    var text = clone.innerText.replace(/\u00a0/g, ' ').trim();
+    document.body.removeChild(clone);
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  block.appendChild(btn);
+});
+</script>
 </body>
 </html>
